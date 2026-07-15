@@ -1,0 +1,26 @@
+# Python venv and caching
+backend/venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node packages and next.js outputs
+frontend/node_modules/
+node_modules/
+frontend/.next/
+.next/
+
+# Local databases, uploads, and transient state
+backend/vector_db/
+backend/cache/
+backend/uploads/
+vector_db/
+cache/
+uploads/
+
+# Local environments and system files
+.env
+.env.local
+.DS_Store
+.cursor/
+.antigravity-ide/

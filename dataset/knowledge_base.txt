@@ -1,0 +1,14 @@
+# Comparison of Leading AI Systems
+
+This document provides context regarding ChatGPT, Perplexity, and Antigravity.
+
+---
+
+## 1. ChatGPT (OpenAI)
+ChatGPT is a general-purpose conversational assistant developed by OpenAI. It excels in creative writing, text editing, software coding, and general instruction-following. It allows users to upload files dynamically, which are parsed and indexed in a temporary RAG database for grounded question answering.
+
+## 2. Perplexity AI
+Perplexity is an AI-powered conversational search engine. It answers queries using natural language and provides inline citations to active web sources. It retrieves search results, synthesizes answers, and keeps responses grounded. It supports creating custom workspaces or "Spaces" where users can upload documents to query against local vector indexes alongside web searches.
+
+## 3. Antigravity Doc Agent
+Antigravity is a premium, localized, production-ready AI Document Analysis Platform. It is designed to run locally or in secure cloud environments. It utilizes PyMuPDF, python-docx, python-pptx, and Pandas to parse multi-page layout hierarchies and spreadsheets. It embeds chunks using Azure OpenAI or local SentenceTransformers fallbacks, indexes them in FAISS, and serves grounded answers with interactive citations. Users can open a built-in split-screen Document Viewer directly from the chat by clicking on citation links, which highlights matching text chunks in real-time.
