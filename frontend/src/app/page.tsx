@@ -51,6 +51,7 @@ interface UploadedFile {
   pages: number;
   preview: string;
   chunks_count: number;
+  source_type?: string;
 }
 
 interface Message {
@@ -154,6 +155,23 @@ export default function Home() {
       setPlayingMessageId(msgId);
       window.speechSynthesis.speak(utterance);
     }
+  };
+
+  const handleQuizAnswerSelect = (qIdx: number, oIdx: number) => {
+    setSelectedAnswers(prev => ({ ...prev, [qIdx]: oIdx }));
+  };
+
+  const submitQuiz = (questions: any[]) => {
+    let score = 0;
+    if (Array.isArray(questions)) {
+      questions.forEach((q, idx) => {
+        if (selectedAnswers[idx] === q.correct_answer) {
+          score += 1;
+        }
+      });
+    }
+    setQuizScore(score);
+    setShowQuizCorrection(true);
   };
 
   // Files state
@@ -621,7 +639,7 @@ export default function Home() {
         }
       }
 
-      const finalMsgs = [...updatedMessages, { id: assistantMsgId, role: "assistant", content: assistantText }];
+      const finalMsgs: Message[] = [...updatedMessages, { id: assistantMsgId, role: "assistant", content: assistantText }];
       updateCurrentSessionMessages(finalMsgs);
 
     } catch (err: any) {
