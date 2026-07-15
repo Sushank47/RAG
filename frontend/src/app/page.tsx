@@ -103,6 +103,8 @@ const getCardIcon = (name: string) => {
   }
 };
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 export default function Home() {
   // Theme state
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -263,7 +265,7 @@ export default function Home() {
 
   const fetchMetrics = async () => {
     try {
-      const res = await fetch("http://localhost:8000/api/model-metrics");
+      const res = await fetch(`${API_BASE}/api/model-metrics`);
       if (res.ok) {
         const data = await res.json();
         setModelMetrics(data);
@@ -283,7 +285,7 @@ export default function Home() {
     setIsTraining(true);
     setModelMetrics(prev => prev ? { ...prev, status: "training" } : { status: "training" });
     try {
-      const res = await fetch("http://localhost:8000/api/train-model", {
+      const res = await fetch(`${API_BASE}/api/train-model`, {
         method: "POST"
       });
       if (res.ok) {
@@ -420,9 +422,9 @@ export default function Home() {
 
   const fetchFiles = async () => {
     try {
-      const res = await fetch("http://localhost:8000/api/health");
+      const res = await fetch(`${API_BASE}/api/health`);
       if (res.ok) {
-        const filesRes = await fetch("http://localhost:8000/api/files");
+        const filesRes = await fetch(`${API_BASE}/api/files`);
         if (filesRes.ok) {
           const filesData = await filesRes.json();
           setFiles(filesData);
@@ -481,7 +483,7 @@ export default function Home() {
     }, 150);
 
     try {
-      const res = await fetch("http://localhost:8000/api/upload", {
+      const res = await fetch(`${API_BASE}/api/upload`, {
         method: "POST",
         body: formData,
       });
@@ -528,7 +530,7 @@ export default function Home() {
 
   const deleteFile = async (fileId: string) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/files/${fileId}`, {
+      const res = await fetch(`${API_BASE}/api/files/${fileId}`, {
         method: "DELETE",
       });
       if (res.ok) {
@@ -585,7 +587,7 @@ export default function Home() {
     const sessionFileNames = activeSess?.fileNames || [];
 
     try {
-      const response = await fetch("http://localhost:8000/api/chat", {
+      const response = await fetch(`${API_BASE}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -671,7 +673,7 @@ export default function Home() {
     setShowFlashcardAnswer(false);
 
     try {
-      const res = await fetch("http://localhost:8000/api/doc-feature", {
+      const res = await fetch(`${API_BASE}/api/doc-feature`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ file_id: selectedFile.id, feature })
