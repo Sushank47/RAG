@@ -460,6 +460,7 @@ export default function Home() {
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
       await uploadFileList(Array.from(e.target.files));
+      e.target.value = "";
     }
   };
 
@@ -1243,6 +1244,12 @@ export default function Home() {
                       </button>
                     </div>
                   ))}
+                  {isUploading && (
+                    <div className="flex items-center space-x-2 bg-indigo-500/10 border border-dashed border-indigo-500/30 rounded-xl px-2.5 py-1.5 animate-pulse">
+                      <Loader2 className="w-3.5 h-3.5 text-indigo-500 animate-spin" />
+                      <span className="text-[11px] text-gray-400 font-bold">Indexing file...</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex items-center space-x-2">

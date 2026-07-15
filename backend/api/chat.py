@@ -50,7 +50,10 @@ async def chat_endpoint(
             logger.info(f"Targeting active context file: {target_files}")
 
     # Query vector database with active target files
-    retrieved_chunks = retrieve_grounded_context(last_user_msg, k=5, file_names=target_files)
+    if file_names and len(file_names) > 0:
+        retrieved_chunks = retrieve_grounded_context(last_user_msg, k=5, file_names=target_files)
+    else:
+        retrieved_chunks = []
     
     # Return EventStream response
     return StreamingResponse(
